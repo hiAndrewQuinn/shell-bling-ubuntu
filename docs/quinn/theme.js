@@ -89,6 +89,8 @@
   // A page brought back by the Back button may be out of date.
   addEventListener("pageshow", (e) => { if (e.persisted) { chosen = stored(); apply(); } });
   document.addEventListener("click", (e) => {
+    // A link to a place on this page leaves the phone menu open; close it.
+    e.target.closest?.(".q-menu a")?.closest(".q-menu:popover-open")?.hidePopover();
     if (!e.target.closest?.("[data-theme-toggle]")) return;
     const next = following(current()).name;
     // Back at the system's own theme: follow it again, don't pin it.

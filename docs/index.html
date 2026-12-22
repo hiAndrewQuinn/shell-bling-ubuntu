@@ -10,9 +10,9 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='14' font-size='14'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E">
 <!-- quinn:head look -->
-<script src="quinn/theme.js?v=4898e88f"></script>
-<link rel="stylesheet" href="quinn/look.css?v=4898e88f">
-<script src="quinn/analytics.js?v=4898e88f" defer></script>
+<script src="quinn/theme.js?v=47f07211"></script>
+<link rel="stylesheet" href="quinn/look.css?v=47f07211">
+<script src="quinn/analytics.js?v=47f07211" defer></script>
 <!-- /quinn:head -->
 <style>
 /* The colours and fonts come from quinn/look.css. */
@@ -92,8 +92,9 @@ kbd {
   background: var(--bg);
   position: sticky; top: 0; z-index: 10;
 }
-.topbar .wrap { display: flex; align-items: center; justify-content: space-between; padding: 10px 24px; }
-.brand { font-family: var(--display); font-weight: 700; font-size: 1.05em; color: var(--accent-1); }
+.topbar .wrap { display: flex; align-items: center; gap: 0.4rem 1.1rem; padding: 10px 24px; }
+@media (width < 44rem) { .topbar .wrap { column-gap: 0.5rem; padding-inline: 16px; } .brand { white-space: nowrap; } }
+.brand { margin-inline-end: auto; font-family: var(--display); font-weight: 700; font-size: 1.05em; color: var(--accent-1); }
 .navlinks { display: flex; align-items: center; gap: 18px; }
 .navlinks a { color: var(--text); font-size: 0.92em; text-decoration: none; border-bottom: 1px dotted transparent; }
 .navlinks a:hover { color: var(--accent-1); background: transparent; border-bottom-color: var(--accent-1); }
@@ -227,8 +228,6 @@ footer a:hover { color: var(--accent-1); }
 @media (max-width: 600px) {
   .hero { padding: 36px 0; }
   section { padding: 36px 0; }
-  .navlinks { flex-wrap: wrap; gap: 4px 12px; }
-  .navlinks a { font-size: 0.85em; }
   footer .wrap { flex-direction: column; }
 }
 </style>
@@ -238,15 +237,16 @@ footer a:hover { color: var(--accent-1); }
 <header class="topbar">
   <div class="wrap">
     <span class="brand">Shell Bling Ubuntu</span>
-    <nav class="navlinks">
+    <button type="button" class="q-menu-button" popovertarget="q-menu">Menu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <nav class="navlinks q-menu" id="q-menu" popover>
       <a href="#try">try</a>
       <a href="#tools">tools</a>
       <a href="#distros">distros</a>
       <a href="#testing">testing</a>
       <a href="#flow">how</a>
       <a href="https://github.com/hiAndrewQuinn/shell-bling-ubuntu">github</a>
-      <button type="button" class="q-theme" data-theme-toggle hidden></button>
     </nav>
+    <button type="button" class="q-theme" data-theme-toggle hidden></button>
   </div>
 </header>
 

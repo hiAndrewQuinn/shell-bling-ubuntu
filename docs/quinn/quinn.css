@@ -87,11 +87,11 @@
     display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.25rem;
     font-family: var(--font-body); font-size: 0.9rem; font-weight: 400; line-height: 1.5;
   }
-  .q-bar { padding-block: 0.75rem; border-block-end: 1px solid var(--rule-soft); }
+  .q-bar { flex-wrap: nowrap; padding-block: 0.6rem; border-block-end: 1px solid var(--rule-soft); }
   .q-foot { margin-block-start: 3rem; padding-block: 1.25rem; border-block-start: 1px solid var(--rule-soft); color: var(--dim); }
   :is(.q-bar, .q-foot) a { color: var(--text); font-weight: 400; text-decoration: none; }
   :is(.q-bar, .q-foot) a:is(:hover, :focus-visible) { background: none; color: var(--link); text-decoration: underline; }
-  .q-bar .q-brand { margin-inline-end: auto; color: var(--heading); font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; }
+  .q-bar .q-brand { white-space: nowrap; margin-inline-end: auto; color: var(--heading); font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; }
   .q-bar a[aria-current] { color: var(--link); text-decoration: underline; text-underline-offset: 0.3em; }
   .q-theme {
     display: inline-grid; place-items: center; flex: none;
@@ -103,7 +103,51 @@
   .q-theme:hover { border-color: var(--link); background: transparent; color: var(--link); }
   .q-theme:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
   .q-theme svg { inline-size: 1.1rem; block-size: 1.1rem; }
-  @media print { .q-bar, .q-foot, .q-theme { display: none; } }
+
+  /* The links: a row where there is room, a menu on a phone. The browser's own
+     popover opens and closes it. Any site's header can use the two classes:
+     <button class="q-menu-button" popovertarget="q-menu"> and
+     <nav class="q-menu" id="q-menu" popover>. The !important ones must win
+     over a site's own rules for its links and buttons. */
+  .q-menu { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.25rem; }
+  .q-menu-button { display: none; }
+  .q-menu[popover] {
+    position: static; inline-size: auto; block-size: auto; margin: 0; padding: 0;
+    overflow: visible; border: 0; background: none; color: inherit;
+  }
+  @supports selector(:popover-open) {
+    @media (width < 44rem) {
+      .q-menu-button {
+        display: inline-flex !important; align-items: center; gap: 0.5rem; flex: none;
+        inline-size: auto !important; min-block-size: 2.25rem; margin: 0 !important; padding: 0 0.5rem !important;
+        border: 0 !important; border-radius: 0.5rem !important; background: transparent !important; color: var(--text) !important;
+        font: 500 0.9rem/1 var(--font-body) !important; cursor: pointer; anchor-name: --q-menu;
+      }
+      .q-menu-button:hover { background: var(--raised) !important; }
+      .q-menu-button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+      .q-menu-button svg { inline-size: 1.4rem; block-size: 1.4rem; }
+      .q-menu:not(:popover-open) { display: none !important; }
+      .q-bar { column-gap: 0.5rem; }
+      .q-menu:popover-open {
+        display: flex !important; flex-flow: column !important; align-items: stretch !important; gap: 0 !important;
+        position: fixed; inset: auto 1rem auto auto;
+        inset-block-start: 3.75rem;
+        inset-block-start: calc(anchor(--q-menu bottom) + 0.4rem);
+        inline-size: min(15rem, 100dvw - 2rem); max-block-size: calc(100dvh - 5rem); overflow: auto;
+        padding: 0.5rem; border: 1px solid var(--rule); border-radius: 0.75rem;
+        background: var(--raised); box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.3);
+      }
+      .q-menu:popover-open a {
+        display: block; margin: 0; padding: 0.7rem 0.9rem; border: 0; border-radius: 0.5rem;
+        color: var(--text); font-size: 1rem; line-height: 1.4; text-decoration: none;
+      }
+      .q-menu:popover-open a:is(:hover, :focus-visible) { background: var(--bg); color: var(--link); }
+      .q-menu:popover-open a[aria-current] { color: var(--link); text-decoration: underline; }
+    }
+  }
+  /* On the narrowest phones the icon is enough; the word is still read out. */
+  @media (width < 22rem) { .q-menu-button { gap: 0; font-size: 0 !important; } }
+  @media print { .q-menu-button, .q-menu, .q-bar, .q-foot, .q-theme { display: none; } }
 }
 /* Plain HTML, styled. It sits in a layer, so a site's own rules always win. */
 @layer quinn {

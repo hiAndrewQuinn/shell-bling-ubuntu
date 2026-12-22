@@ -8,62 +8,23 @@
 <meta property="og:title" content="Shell Bling Ubuntu">
 <meta property="og:description" content="23 CLI tools, one wget, every distro. Pinned, batteries-included, tested across 30 distros on every commit.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#f7f3e3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1a1611" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='14' font-size='14'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E">
-<script>
-  /* Inline bootstrap: set data-theme on <html> before first paint to avoid
-     a flash of wrong theme. Pattern mirrors andrew-quinn.me's aqdm-theme. */
-  (function () {
-    var stored = null;
-    try { stored = localStorage.getItem('sbu-theme'); } catch (e) {}
-    var theme = stored || (window.matchMedia &&
-      window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    document.documentElement.setAttribute('data-theme', theme);
-  })();
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fira+Code&family=Lexend+Deca:wght@300;400;600&display=swap">
+<!-- quinn:head look -->
+<script src="quinn/theme.js?v=a254080f"></script>
+<link rel="stylesheet" href="quinn/look.css?v=a254080f">
+<!-- /quinn:head -->
 <style>
-/* ===== palette ===== */
-/* Both modes pulled verbatim from andrew-quinn.me/css/{base,dark-mode}.css,
-   the canonical brand source. NOT til's PaperMod (that one's cool grays,
-   which clash with the warm cosmic-latte light mode). */
-:root, [data-theme="light"] {
-  --bg: #f7f3e3;          /* cosmic-latte */
-  --bg-elev: #ecf0f1;     /* antiflash-white */
-  --bg-code: #ecf0f1;
-  --text: #2b2118;        /* bistre */
-  --text-dim: #5a4c3e;
-  --rule: #2b2118;
-  --rule-soft: #5a4c3e;
-  --accent-1: #6f1a07;    /* barn-red */
-  --accent-2: #a8763e;    /* copper */
-  --accent-3: #0a6640;    /* specsavers-green */
-  --hover-bg: #fff2a8;
-  --theme-color: #f7f3e3;
-}
-
-[data-theme="dark"] {
-  --bg: #1a1611;          /* andrew-quinn.me dark --bg-primary (warm dark) */
-  --bg-elev: #2b2118;     /* andrew-quinn.me dark --bg-secondary (bistre) */
-  --bg-code: #1e1a16;     /* andrew-quinn.me dark --bg-code (deepest warm) */
-  --text: #e8dcc8;        /* andrew-quinn.me dark --text-primary (warm cream) */
-  --text-dim: #a89c84;    /* desaturated cream, paired against #1a1611 */
-  --rule: #4a3f2f;        /* andrew-quinn.me dark --border-primary */
-  --rule-soft: #38302a;   /* softer inner divider, derived from --bg */
-  --accent-1: #ff9b85;    /* andrew-quinn.me dark --text-heading (coral) */
-  --accent-2: #d4a574;    /* andrew-quinn.me dark --text-link (lighter copper) */
-  --accent-3: #7ed99f;    /* andrew-quinn.me dark --text-code (mint) */
-  --hover-bg: rgba(212, 165, 116, 0.2);   /* andrew-quinn.me dark --hover-bg */
-  --theme-color: #1a1611;
-}
-
+/* The colours and fonts come from quinn/look.css. */
 :root {
-  --sans: 'Lexend Deca', system-ui, sans-serif;
-  --display: 'Atkinson Hyperlegible', 'Lexend Deca', sans-serif;
-  --mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --bg-elev: var(--raised);
+  --bg-code: var(--code-bg);
+  --text-dim: var(--dim);
+  --accent-1: var(--heading);
+  --accent-2: var(--link);
+  --accent-3: var(--code);
+  --sans: var(--font-body);
+  --display: var(--font-heading);
+  --mono: var(--font-mono);
 }
 
 * { box-sizing: border-box; }
@@ -135,24 +96,6 @@ kbd {
 .navlinks { display: flex; align-items: center; gap: 18px; }
 .navlinks a { color: var(--text); font-size: 0.92em; text-decoration: none; border-bottom: 1px dotted transparent; }
 .navlinks a:hover { color: var(--accent-1); background: transparent; border-bottom-color: var(--accent-1); }
-.theme-toggle {
-  background: transparent;
-  border: 1px solid var(--rule-soft);
-  color: var(--text);
-  width: 30px; height: 30px;
-  border-radius: 50%;
-  cursor: pointer;
-  display: inline-flex; align-items: center; justify-content: center;
-  padding: 0;
-  transition: border-color 0.15s, color 0.15s, transform 0.2s;
-}
-.theme-toggle:hover { color: var(--accent-1); border-color: var(--accent-1); transform: rotate(15deg); }
-.theme-toggle:focus-visible { outline: 2px solid var(--accent-3); outline-offset: 2px; }
-.theme-toggle svg { width: 16px; height: 16px; }
-.theme-toggle .icon-sun { display: none; }
-.theme-toggle .icon-moon { display: block; }
-[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
-[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
 /* ===== hero ===== */
 .hero { padding: 56px 0 48px; }
@@ -283,7 +226,8 @@ footer a:hover { color: var(--accent-1); }
 @media (max-width: 600px) {
   .hero { padding: 36px 0; }
   section { padding: 36px 0; }
-  .navlinks a { margin-left: 10px; font-size: 0.85em; }
+  .navlinks { flex-wrap: wrap; gap: 4px 12px; }
+  .navlinks a { font-size: 0.85em; }
   footer .wrap { flex-direction: column; }
 }
 </style>
@@ -300,10 +244,7 @@ footer a:hover { color: var(--accent-1); }
       <a href="#testing">testing</a>
       <a href="#flow">how</a>
       <a href="https://github.com/hiAndrewQuinn/shell-bling-ubuntu">github</a>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-      </button>
+      <button type="button" class="q-theme" data-theme-toggle hidden></button>
     </nav>
   </div>
 </header>
@@ -583,30 +524,6 @@ make dev DISTRO=ubuntu-24.04   # or debian-13, fedora-44, arch, alpine, …</cod
 </footer>
 
 <script>
-/* Theme toggle — flips data-theme + persists to localStorage. Also updates
-   the browser chrome color via the meta theme-color tag. */
-(function () {
-  var btn = document.getElementById('theme-toggle');
-  var meta = document.querySelector('meta[name="theme-color"]:not([media])') ||
-             (function () {
-               var m = document.createElement('meta');
-               m.name = 'theme-color';
-               document.head.appendChild(m);
-               return m;
-             })();
-  function syncMeta() {
-    meta.setAttribute('content',
-      getComputedStyle(document.documentElement).getPropertyValue('--theme-color').trim());
-  }
-  syncMeta();
-  btn.addEventListener('click', function () {
-    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    try { localStorage.setItem('sbu-theme', next); } catch (e) {}
-    syncMeta();
-  });
-})();
-
 document.querySelectorAll('.copy').forEach(btn => {
   btn.addEventListener('click', async () => {
     const id = btn.dataset.target;
